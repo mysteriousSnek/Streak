@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Training</title>
+    
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playpen+Sans:wght@100..800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.9.14/dist/dotlottie-wc.js" type="module"></script>
+
+
+    <style>
+
+        body {
+            font-family: 'Playpen Sans', cursive;
+            margin: 0;
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+
+            background: #f5f5f5;
+        }
+
+
+        h1 {
+            font-size: 5rem;
+            margin: 0;
+        }
+
+
+        #streak {
+            font-size: 5rem;
+            font-weight: bold;
+            color: orange;
+        }
+
+
+        button {
+            font-family: 'Playpen Sans', cursive;
+            font-size: 2rem;
+            padding: 1rem 2rem;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: 1.0s;
+        }
+
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: green;
+        }
+
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <h1>Current Streak</h1>
+
+    <dotlottie-wc 
+        src="https://lottie.host/0ca6004e-58b0-4bfc-bc39-da5a60091f1e/WNmc9zoMaB.lottie"
+        style="width:300px;height:300px"
+        autoplay
+        loop>
+    </dotlottie-wc>
+
+
+    <span id="streak">0</span>
+
+
+    <h1>Days</h1>
+
+
+    <button id="streakBtn">
+        Done
+    </button>
+
+
+
+<script>
+
+
+const streakElement = document.getElementById("streak");
+const button = document.getElementById("streakBtn");
+
+let streak = Number(localStorage.getItem("streak")) || 0;
+let lastDate = localStorage.getItem("lastDate");
+
+const today = new Date();
+today.setHours(0,0,0,0);
+
+if(lastDate){
+
+    const last = new Date(lastDate);
+    last.setHours(0,0,0,0);
+
+
+    const difference = (today - last) / (1000 * 60 * 60 * 24);
+
+
+    if(difference > 1){
+
+        streak = 0;
+
+        localStorage.setItem("streak", streak);
+
+    }
+
+}
+
+
+streakElement.textContent = streak;
+
+
+
+button.addEventListener("click", ()=>{
+
+
+    const today = new Date();
+    today.setHours(0,0,0,0);
+
+
+    let last = localStorage.getItem("lastDate");
+
+
+
+    if(last){
+
+
+        last = new Date(last);
+        last.setHours(0,0,0,0);
+
+
+
+        const difference = (today-last) / (1000*60*60*24);
+
+        if(difference === 0){
+
+            alert("Already done today!");
+
+            return;
+
+        }
+
+        if(difference === 1){
+
+            streak++;
+
+        }
+
+        else{
+
+            streak = 1;
+
+        }
+
+
+    }
+
+
+    else{
+
+        streak = 1;
+
+    }
+
+
+    localStorage.setItem("streak", streak);
+
+    localStorage.setItem("lastDate", today.toISOString());
+
+
+    streakElement.textContent = streak;
+
+
+
+});
+
+
+
+</script>
+
+
+</body>
+
+</html>
